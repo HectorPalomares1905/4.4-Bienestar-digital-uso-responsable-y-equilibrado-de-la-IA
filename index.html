@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.4 Bienestar digital</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const slides = [
+    // ---------- PORTADA ----------
+    { tipo: 'portada' },
+
+    // ---------- INDICE ----------
+    {
+        titulo: 'Índice',
+        num: '2 / 11',
+        body: `<div class="columns" style="font-size:18px;line-height:2.4;">
+            <div><strong style="color:#3d5a96;">1. Bienestar Digital</strong><br>
+            - ¿Qué es el bienestar digital?<br>
+            - Uso equilibrado de la IA<br><br>
+            <strong style="color:#3d5a96;">2. Riesgos</strong><br>
+            - Dependencia tecnológica<br>
+            - Estrés informativo</div>
+            <div><strong style="color:#3d5a96;">3. Hábitos Saludables</strong><br>
+            - Tiempo frente a pantallas<br>
+            - Hábitos digitales saludables<br><br>
+            <strong style="color:#3d5a96;">4. Límites Personales</strong><br>
+            - Cuándo NO usar IA<br><br>
+            <strong style="color:#3d5a96;">5. Conclusiones</strong></div>
+        </div>`
+    },
+
+    // ---------- 1. ¿QUÉ ES EL BIENESTAR DIGITAL? ----------
+    {
+        titulo: '1. ¿Qué es el bienestar digital?',
+        num: '3 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">El <strong>bienestar digital</strong> se refiere al estado de salud física, mental y emocional en relación con el uso de la tecnología. Implica mantener una relación equilibrada y consciente con los dispositivos y plataformas digitales.</p>
+        <div class="block" style="margin-top:20px;">
+            <div class="block-title">Dimensiones del bienestar digital</div>
+            <ul>
+                <li><strong>Física:</strong> Postura, fatiga visual, sedentarismo por uso prolongado de pantallas.</li>
+                <li><strong>Mental:</strong> Ansiedad, estrés, sobrecarga de información.</li>
+                <li><strong>Social:</strong> Calidad de las relaciones interpersonales vs. tiempo en redes.</li>
+                <li><strong>Productividad:</strong> Uso eficiente del tiempo sin distracciones tecnológicas.</li>
+            </ul>
+        </div>
+        <div class="block block-blue" style="margin-top:15px;">
+            <div class="block-title">Objetivo</div>
+            <em>Que la tecnología sea una herramienta al servicio de tu vida, no el centro de ella.</em>
+        </div>`
+    },
+
+    // ---------- 2. USO EQUILIBRADO DE LA IA ----------
+    {
+        titulo: '1. Uso equilibrado de la IA',
+        num: '4 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">La inteligencia artificial es una herramienta poderosa, pero como toda herramienta, su valor depende de <strong>cómo y cuándo</strong> la usamos. Un uso equilibrado significa integrarla sin perder nuestra autonomía y criterio.</p>
+        <div class="columns" style="margin-top:20px;">
+            <div><div class="block block-blue">
+                <div class="block-title">Usos recomendados</div>
+                <ul style="font-size:14px;line-height:1.8;">
+                    <li>Automatizar tareas repetitivas y tediosas.</li>
+                    <li>Generar ideas y borradores iniciales.</li>
+                    <li>Consultar información factual rápidamente.</li>
+                    <li>Practicar idiomas o habilidades técnicas.</li>
+                </ul>
+            </div></div>
+            <div><div class="block block-pink">
+                <div class="block-title">Usos que requieren precaución</div>
+                <ul style="font-size:14px;line-height:1.8;">
+                    <li>Decisiones importantes sin verificación humana.</li>
+                    <li>Contenido emocional o sensible.</li>
+                    <li>Trabajo creativo original (debe complementar, no reemplazar).</li>
+                    <li>Consejos médicos, legales o financieros.</li>
+                </ul>
+            </div></div>
+        </div>
+        <div class="block block-vino" style="margin-top:15px;">
+            <div class="block-title">Regla de oro</div>
+            La IA debe <strong>potenciar</strong> tu capacidad, no <strong>reemplazar</strong> tu juicio.
+        </div>`
+    },
+
+    // ---------- 3. DEPENDENCIA TECNOLÓGICA ----------
+    {
+        titulo: '2. Dependencia tecnológica',
+        num: '5 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">La <strong>dependencia tecnológica</strong> ocurre cuando sentimos que no podemos realizar tareas cotidianas sin la ayuda de la IA o la tecnología. Esto puede llevar a la pérdida de habilidades cognitivas fundamentales.</p>
+        <div class="block" style="margin-top:20px;">
+            <div class="block-title">Señales de alerta</div>
+            <ul>
+                <li>Dejas de pensar críticamente y aceptas todo lo que dice la IA.</li>
+                <li>Prefieres preguntarle a ChatGPT antes de razonar por tu cuenta.</li>
+                <li>Sientes ansiedad cuando no tienes acceso a la herramienta.</li>
+                <li>Delegas decisiones personales importantes a la IA.</li>
+                <li>Notas que tu capacidad de escribir o redactar ha disminuido.</li>
+            </ul>
+        </div>
+        <div class="block block-blue" style="margin-top:15px;">
+            <div class="block-title">¿Cómo evitarlo?</div>
+            <p>Usa la IA como apoyo, no como muleta. Antes de preguntar a la IA, intenta resolver el problema por ti mismo. Practica el pensamiento crítico y la escritura sin asistencia.</p>
+        </div>`
+    },
+
+    // ---------- 4. ESTRÉS INFORMATIVO ----------
+    {
+        titulo: '2. Estrés informativo',
+        num: '6 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">Vivimos en la era de la <strong>sobrecarga informativa</strong>. Notificaciones constantes, correos, mensajes, noticias y contenido generado por IA pueden saturar nuestra mente y generar <strong>fatiga digital</strong>.</p>
+        <div class="columns" style="margin-top:20px;">
+            <div><div class="block block-pink">
+                <div class="block-title">Síntomas del estrés informativo</div>
+                <ul style="font-size:14px;line-height:1.8;">
+                    <li>Dificultad para concentrarte en una sola tarea.</li>
+                    <li>Sensación de estar siempre "detrás" o abrumado.</li>
+                    <li><strong>FOMO</strong> (Fear Of Missing Out) — miedo a perderte algo.</li>
+                    <li>Revisión compulsiva del teléfono y redes sociales.</li>
+                    <li>Insomnio o sueño de mala calidad.</li>
+                </ul>
+            </div></div>
+            <div><div class="block block-blue">
+                <div class="block-title">Estrategias para combatirlo</div>
+                <ul style="font-size:14px;line-height:1.8;">
+                    <li>Desactiva notificaciones no esenciales.</li>
+                    <li>Establece horarios específicos para revisar correos y mensajes.</li>
+                    <li>Practica el consumo consciente de información.</li>
+                    <li>Usa la regla de los 2 minutos: si algo toma menos de 2 minutos, hazlo ahora.</li>
+                </ul>
+            </div></div>
+        </div>`
+    },
+
+    // ---------- 5. TIEMPO FRENTE A PANTALLAS ----------
+    {
+        titulo: '3. Tiempo frente a pantallas',
+        num: '7 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">El tiempo frente a pantallas incluye el uso de computadoras, teléfonos, tabletas y televisores. La Organización Mundial de la Salud recomienda <strong>limitar el tiempo sedentario frente a pantallas</strong> y realizar pausas activas.</p>
+        <div class="block" style="margin-top:20px;">
+            <div class="block-title">Recomendaciones prácticas</div>
+            <ul>
+                <li><strong>Regla 20-20-20:</strong> Cada 20 minutos, mira algo a 20 pies (6 metros) por 20 segundos.</li>
+                <li><strong>Pausas activas:</strong> Levántate, estírate y camina cada hora.</li>
+                <li><strong>Modo noche:</strong> Activa el filtro de luz azul después de las 8 pm.</li>
+                <li><strong>Zonas libres de pantallas:</strong> El comedor y el dormitorio son espacios sagrados.</li>
+            </ul>
+        </div>
+        <div class="block block-blue" style="margin-top:15px;">
+            <div class="block-title">Dato importante</div>
+            El uso excesivo de pantallas antes de dormir interfiere con la producción de melatonina, afectando la calidad del sueño. Apaga los dispositivos al menos 30 minutos antes de acostarte.
+        </div>`
+    },
+
+    // ---------- 6. HÁBITOS SALUDABLES ----------
+    {
+        titulo: '3. Hábitos saludables para el uso de tecnología',
+        num: '8 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">Desarrollar <strong>hábitos digitales saludables</strong> es clave para mantener el bienestar. No se trata de eliminar la tecnología, sino de usarla de manera intencional y consciente.</p>
+        <div class="columns" style="margin-top:20px;">
+            <div><div class="block block-blue">
+                <div class="block-title">Hábitos recomendados</div>
+                <ul style="font-size:14px;line-height:1.8;">
+                    <li><strong>Digital detox:</strong> Dedica un día a la semana sin tecnología.</li>
+                    <li><strong>No-phone zones:</strong> Áreas del hogar donde no se usan dispositivos.</li>
+                    <li><strong>Horarios tech:</strong> Define bloques de tiempo para usar tecnología.</li>
+                    <li><strong>Mindful scrolling:</strong> Usa redes sociales con intención, no por inercia.</li>
+                </ul>
+            </div></div>
+            <div><div class="block block-pink">
+                <div class="block-title">Actividades alternativas</div>
+                <ul style="font-size:14px;line-height:1.8;">
+                    <li>Lectura de libros físicos.</li>
+                    <li>Ejercicio al aire libre.</li>
+                    <li>Conversaciones cara a cara.</li>
+                    <li>Hobbies manuales (cocina, jardinería, dibujo).</li>
+                    <li>Meditación y respiración consciente.</li>
+                </ul>
+            </div></div>
+        </div>`
+    },
+
+    // ---------- 7. LÍMITES PERSONALES PARA EL USO DE IA ----------
+    {
+        titulo: '4. Límites personales para el uso de IA',
+        num: '9 / 11',
+        body: `<p style="font-size:17px;line-height:1.7;">Saber <strong>cuándo NO usar</strong> la inteligencia artificial es tan importante como saber usarla. Establecer límites personales te ayuda a mantener tu autonomía y criterio.</p>
+        <div class="block" style="margin-top:20px;">
+            <div class="block-title">¿Cuándo evitar la IA?</div>
+            <ul>
+                <li><strong>Decisiones emocionales:</strong> La IA no entiende tus sentimientos ni tu contexto personal.</li>
+                <li><strong>Trabajo creativo auténtico:</strong> Escribe, dibuja o compone desde tu propia inspiración.</li>
+                <li><strong>Reflexión personal:</strong> El autoanálisis y la introspección son exclusivamente humanos.</li>
+                <li><strong>Consejos críticos:</strong> Salud, finanzas, leyes — consulta siempre a un profesional humano.</li>
+                <li><strong>Relaciones interpersonales:</strong> No uses IA para redactar mensajes personales importantes (cartas de amor, disculpas, etc.).</li>
+            </ul>
+        </div>
+        <div class="block block-vino" style="margin-top:15px;">
+            <div class="block-title">Pregúntate antes de usar IA</div>
+            <em>¿Esto puedo hacerlo yo mismo? ¿Estoy aprendiendo o solo buscando el camino fácil?</em>
+        </div>`
+    },
+
+    // ---------- 8. CONCLUSIÓN ----------
+    {
+        titulo: '5. Conclusiones',
+        num: '10 / 11',
+        body: `<ul style="font-size:17px;line-height:2.4;">
+            <li>El <strong>bienestar digital</strong> es esencial para una relación saludable con la tecnología.</li>
+            <li>Usa la IA como <strong>herramienta complementaria</strong>, no como sustituto de tu criterio.</li>
+            <li>Identifica las <strong>señales de dependencia tecnológica</strong> y actúa a tiempo.</li>
+            <li>El <strong>estrés informativo</strong> se combate con hábitos conscientes de consumo digital.</li>
+            <li>Establece <strong>límites de tiempo frente a pantallas</strong> y respétalos.</li>
+            <li>Practica <strong>hábitos saludables</strong>: detox digital, zonas libres de tecnología y mindfulness.</li>
+            <li>Aprende a identificar <strong>cuándo NO usar IA</strong> para preservar tu autonomía.</li>
+        </ul>
+        <div class="block center" style="margin-top:20px;">
+            <div class="block-title">Frase para recordar</div>
+            <em>"La tecnología está aquí para servirnos, no para dominarnos."</em>
+        </div>`
+    },
+
+    // ---------- 9. CIERRE ----------
+    {
+        titulo: '¡Gracias por su atención!',
+        num: '11 / 11',
+        body: `<div class="final">
+            <h2>¿Dudas o comentarios?</h2>
+            <p>Participa en el foro del tema</p>
+            <p style="margin-top:30px;color:#3d5a96;font-weight:700;">ICATHI 4.0 — Inteligencia Artificial para todos</p>
+        </div>`
+    }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Inteligencia Artificial<span>para Todos</span></h1>' +
+            '<div class="tema-label">Tema:</div>' +
+            '<div class="tema">4.4 Bienestar digital: uso responsable<br>y equilibrado de la IA</div>' +
+            '<div class="instituto">Instituto de Capacitación del Estado de Hidalgo</div>' +
+            '<div class="fecha">2026</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+
+</body>
+</html>
